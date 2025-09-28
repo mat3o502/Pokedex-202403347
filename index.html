@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pokedex</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page">
+  <button class="controls__mode-toggle" onclick="togglePokedexMode()">🎮 Modo Pokédex</button>
+
+  <div class="controls__audio">
+    <button id="music-toggle" class="controls__audio-btn" onclick="toggleBackgroundMusic()">🎵</button>
+    <button id="sfx-toggle" class="controls__audio-btn" onclick="toggleSfx()">🔊</button>
+  </div>
+
+  <header class="pokedex__header">
+    <h1 class="pokedex__title">Pokedex</h1>
+
+    <nav class="pokedex__navigation">
+      <button id="nav-initial" class="pokedex__nav-btn" onclick="showInitialView()">🚀 Iniciales</button>
+      <button id="nav-all" class="pokedex__nav-btn" onclick="showAllView()">🌍 Todos</button>
+      <button id="nav-legendary" class="pokedex__nav-btn" onclick="showLegendaryView()">⭐ Legendarios</button>
+    </nav>
+
+    <div class="pokedex__search">
+      <input type="text" class="pokedex__search-input" id="search-input" placeholder="Buscar por nombre o ID...">
+      <button class="pokedex__search-btn" onclick="searchPokemon()">🔍</button>
+      
+      <select class="pokedex__type-filter" id="type-filter" onchange="filterByType(this.value)">
+        <option value="">Todos los tipos</option>
+        <option value="fire">🔥 Fuego</option>
+        <option value="water">💧 Agua</option>
+        <option value="grass">🌿 Planta</option>
+        <option value="electric">⚡ Eléctrico</option>
+        <option value="ice">❄️ Hielo</option>
+        <option value="fighting">🥊 Lucha</option>
+        <option value="poison">☠️ Veneno</option>
+        <option value="ground">🏜️ Tierra</option>
+        <option value="flying">🌪️ Volador</option>
+        <option value="psychic">🔮 Psíquico</option>
+        <option value="bug">🐛 Bicho</option>
+        <option value="rock">🪨 Roca</option>
+        <option value="ghost">👻 Fantasma</option>
+        <option value="dark">🌑 Siniestro</option>
+        <option value="dragon">🐉 Dragón</option>
+        <option value="steel">⚙️ Acero</option>
+        <option value="fairy">✨ Hada</option>
+        <option value="normal">⚪ Normal</option>
+      </select>
+      
+    </div>
+  </header>
+
+  <main class="pokedex__main">
+    
+    <div class="pokedex__layout-grid">
+
+      <section class="pokedex__pokemon-list">
+        <h2 class="pokedex__list-title">Lista de Pokémon <span id="pokemon-count"></span></h2>
+        <div class="pokedex__list-grid" id="pokemon-list">
+          <div id="portada-container" class="portada__container">
+            <img src="img/portada-ash.jpg" alt="Ash y Pikachu" class="portada__image">
+            <img src="img/portada-mewtwo.jpg" alt="Mewtwo" class="portada__image">
+          </div>
+        </div>
+      </section>
+
+      <aside class="pokedex__sidebar">
+        <section class="pokedex__detail" id="pokemon-detail">
+          <div class="pokedex__detail-content">
+              </div>
+        </section>
+
+        <section class="pokedex__favorites">
+          <h2 class="pokedex__favorites-title">Mis Pokémon Favoritos</h2>
+          <div class="pokedex__favorites-grid" id="favorites-list">
+              </div>
+        </section>
+      </aside>
+
+    </div> 
+  </main>
+
+  <footer class="pokedex__footer">
+    <p class="pokedex__footer-text">Primera Evaluación Parcial - Pokedex Mateo</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
